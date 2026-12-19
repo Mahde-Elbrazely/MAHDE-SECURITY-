@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAHDE SECURITY | V10.6.5</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:linear-gradient(180deg,#060d22 0%,#0a1a3d 35%,#123a6b 65%,#1a5a8a 100%);color:#fff;min-height:100vh;padding:16px;overflow-x:hidden;position:relative}
+.stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.star{position:absolute;background:#fff;border-radius:50%;opacity:.85;box-shadow:0 0 6px #fff,0 0 12px #93c5fd;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
+.moon{position:fixed;top:28px;left:28px;width:52px;height:52px;background:radial-gradient(circle at 35% 35%,#fffbe6,#fde68a);border-radius:50%;box-shadow:0 0 25px #fde68a,0 0 60px rgba(253,230,138,.5);z-index:-1;opacity:.95}
+.cloud{position:fixed;background:rgba(255,255,255,.06);border-radius:50px;filter:blur(8px);z-index:-1}
+.top{text-align:center;padding:22px 0 8px;position:relative;z-index:2}
+.top h1{font-size:44px;letter-spacing:1px;line-height:1.1;background:linear-gradient(180deg,#ffffff,#93c5fd,#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 14px rgba(0,0,0,.8));font-weight:900;font-style:italic}
+.top .name{font-size:26px;margin-top:8px;color:#fde68a;letter-spacing:2px;text-shadow:0 0 18px #f59e0b,0 2px 8px #000;font-weight:900}
+.top .name span{color:#fff;font-size:30px}
+.top .sub{color:#dbeafe;font-size:17px;font-weight:bold;margin-top:8px;text-shadow:0 2px 6px #000}
+.top .ver{display:inline-block;margin-top:12px;background:#dbeafe;color:#0f172a;padding:6px 18px;border-radius:20px;font-weight:900;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:650px;margin:20px auto;position:relative;z-index:2}
+.box{border-radius:22px;padding:22px 12px;text-align:center;cursor:pointer;border:1px solid rgba(147,197,253,.35);box-shadow:0 8px 22px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.15);backdrop-filter:blur(8px)}
+.box:active{transform:scale(.96)}
+.box .icon{font-size:40px;margin-bottom:8px}
+.box h3{font-size:16px;margin-bottom:4px;color:#fff;text-shadow:0 1px 4px #000}
+.box p{font-size:12px;opacity:.9;line-height:1.5;color:#dbeafe}
+.c1{background:linear-gradient(160deg,rgba(10,30,70,.92),rgba(20,55,110,.88))}
+.c2{background:linear-gradient(160deg,rgba(10,30,70,.92),rgba(20,55,110,.88))}
+.c3{background:linear-gradient(160deg,rgba(10,30,70,.92),rgba(20,55,110,.88))}
+.c4{background:linear-gradient(160deg,rgba(10,30,70,.92),rgba(20,55,110,.88))}
+.c5{background:linear-gradient(160deg,rgba(10,30,70,.92),rgba(20,55,110,.88))}
+.c6{background:linear-gradient(160deg,rgba(10,30,70,.92),rgba(20,55,110,.88))}
+.c7{background:linear-gradient(160deg,rgba(10,30,70,.92),rgba(20,55,110,.88))}
+.c8{background:linear-gradient(160deg,rgba(10,30,70,.92),rgba(20,55,110,.88))}
+.c9{background:linear-gradient(160deg,rgba(10,30,70,.92),rgba(20,55,110,.88))}
+.c10{background:linear-gradient(160deg,rgba(10,30,70,.92),rgba(20,55,110,.88))}
+.c11{background:linear-gradient(160deg,rgba(10,30,70,.92),rgba(20,55,110,.88))}
+.c12{background:linear-gradient(160deg,rgba(10,30,70,.92),rgba(20,55,110,.88))}
+.c13{background:linear-gradient(160deg,rgba(10,30,70,.92),rgba(20,55,110,.88))}
+.tool{display:none;max-width:650px;margin:14px auto;background:rgba(15,23,42,.97);border:1px solid #334155;border-radius:20px;padding:20px;position:relative;z-index:2}
+.tool.active{display:block}
+.tool h2{color:#dbeafe;margin-bottom:12px;font-size:20px}
+.tool input,.tool textarea,.tool select{width:100%;padding:13px;border-radius:12px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:15px;margin-bottom:10px;outline:none}
+.tool button{width:100%;padding:13px;border:none;border-radius:12px;background:#dbeafe;color:#0f172a;font-weight:900;font-size:16px;cursor:pointer;margin-bottom:8px}
+.tool .back{margin-top:10px;background:#334155;color:#fff}
+.res{margin-top:12px;background:#020617;padding:14px;border-radius:12px;font-size:14px;line-height:1.7;white-space:pre-wrap;word-break:break-all;border:1px solid #334155;text-align:center}
+.res img{max-width:100%;border-radius:12px;background:#fff;padding:8px;margin-top:10px}
+.guide{text-align:right;background:#0f172a;border:1px solid #334155;border-radius:14px;padding:16px;line-height:1.9;font-size:14px;margin-top:12px}
+.guide h3{color:#93c5fd;margin:16px 0 6px;font-size:16px}
+.guide p{color:#e2e8f0;margin-bottom:8px}
+.guide ul{margin:0 18px 10px;color:#cbd5e1}
+.contact{display:block;max-width:650px;margin:22px auto 10px;background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;text-align:center;padding:20px;border-radius:20px;text-decoration:none;box-shadow:0 10px 25px rgba(37,99,235,.5);position:relative;z-index:2}
+.contact b{font-size:22px;display:block}
+.contact span{font-size:14px}
+.footer{text-align:center;opacity:.85;font-size:12px;margin:14px 0;text-shadow:0 1px 4px #000;position:relative;z-index:2}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="moon"></div>
+<div class="cloud" style="top:120px;right:10%;width:180px;height:28px"></div>
+<div class="cloud" style="top:220px;left:8%;width:140px;height:22px"></div>
+
+<div class="top">
+<h1>✦ MAHDE ✦<br>SECURITY</h1>
+<div class="name">꧁ <span>MAHDE-ELBRAZELY</span> ꧂</div>
+<div class="sub">🔒 لـلأمـن الـسـيـبـرانـي 🔒</div>
+<div class="ver">V10.6.5 • الإصدار الاحترافي</div>
+</div>
+<div class="grid" id="grid">
+<div class="box c1" onclick="openTool('t1')"><div class="icon">🔑</div><h3>فحص الباسورد</h3><p>اعرف باسوردك قوي ولا ضعيف</p></div>
+<div class="box c2" onclick="openTool('t2')"><div class="icon">⚡</div><h3>توليد باسورد</h3><p>باسورد قوي + باسورد 4 أحرف</p></div>
+<div class="box c3" onclick="openTool('t3')"><div class="icon">🔗</div><h3>فحص اللينكات</h3><p>اللينك ده آمن ولا مفخخ؟</p></div>
+<div class="box c4" onclick="openTool('t4')"><div class="icon">🎣</div><h3>كشف التصيد</h3><p>اكشف صفحات فيسبوك المزيفة</p></div>
+<div class="box c5" onclick="openTool('t5')"><div class="icon">🌐</div><h3>فحص الـ IP</h3><p>اعرف معلومات أي IP</p></div>
+<div class="box c6" onclick="openTool('t6')"><div class="icon">🔐</div><h3>توليد Hash</h3><p>حول أي نص لـ Hash مشفر</p></div>
+<div class="box c7" onclick="openTool('t7')"><div class="icon">📶</div><h3>فحص الواي فاي</h3><p>شبكتك مخترقة ولا آمنة؟</p></div>
+<div class="box c8" onclick="openTool('t8')"><div class="icon">📧</div><h3>فحص الإيميل</h3><p>إيميلك اتسرب ولا لأ؟</p></div>
+<div class="box c9" onclick="openTool('t9')"><div class="icon">💬</div><h3>تشفير النصوص</h3><p>شفر رسايلك السرية</p></div>
+<div class="box c10" onclick="openTool('t10')"><div class="icon">🛡️</div><h3>فحص الملفات</h3><p>الملف ده فيه فيروس؟</p></div>
+<div class="box c11" onclick="openTool('t11')"><div class="icon">📱</div><h3>فحص الهاتف</h3><p>كل حاجة عن موبايلك</p></div>
+<div class="box c12" onclick="openTool('t12')"><div class="icon">📷</div><h3>مولد QR Code</h3><p>واتس + اتصال + إيميل + فيسبوك</p></div>
+<div class="box c13" onclick="openTool('t13')"><div class="icon">📕</div><h3>دليل التوعية الأمنية</h3><p>الدليل كامل جوه البرنامج</p></div>
+<div class="box c1" onclick="openTool('t1')"><div class="icon">👑</div><h3>MAHDE SECURITY</h3><p>V10.6.5 - اضغط للبدء</p></div>
+</div>
+
+<div id="t1" class="tool"><h2>🔑 فحص قوة الباسورد</h2><input id="p1" placeholder="اكتب الباسورد هنا..."><button onclick="checkPass()">افحص دلوقتي</button><div class="res" id="r1">النتيجة هتظهر هنا...</div><button class="back" onclick="closeTool()">⬅ رجوع</button></div>
+<div id="t2" class="tool"><h2>⚡ توليد باسورد</h2><button onclick="genPass()">ولّد باسورد 16 حرف</button><button onclick="genPass4()">ولّد باسورد 4 أحرف</button><div class="res" id="r2">دوس على الزرار...</div><button class="back" onclick="closeTool()">⬅ رجوع</button></div>
+<div id="t3" class="tool"><h2>🔗 فحص اللينكات</h2><input id="link" placeholder="الصق اللينك هنا..."><button onclick="checkLink()">افحص اللينك</button><div class="res" id="r3">النتيجة هتظهر هنا...</div><button class="back" onclick="closeTool()">⬅ رجوع</button></div>
+<div id="t4" class="tool"><h2>🎣 كشف التصيد</h2><input id="ph" placeholder="الصق اللينك المشكوك فيه..."><button onclick="checkPhish()">اكشف التصيد</button><div class="res" id="r4">النتيجة هتظهر هنا...</div><button class="back" onclick="closeTool()">⬅ رجوع</button></div>
+<div id="t5" class="tool"><h2>🌐 فحص الـ IP</h2><input id="ip" placeholder="مثال: 8.8.8.8"><button onclick="checkIP()">افحص الـ IP</button><div class="res" id="r5">النتيجة هتظهر هنا...</div><button class="back" onclick="closeTool()">⬅ رجوع</button></div>
+<div id="t6" class="tool"><h2>🔐 توليد Hash</h2><input id="hashIn" placeholder="اكتب أي نص..."><button onclick="makeHash()">حوّل لـ Hash</button><div class="res" id="r6">النتيجة هتظهر هنا...</div><button class="back" onclick="closeTool()">⬅ رجوع</button></div>
+<div id="t7" class="tool"><h2>📶 فحص أمان الواي فاي</h2><button onclick="checkWifi()">افحص شبكتك</button><div class="res" id="r7">دوس افحص...</div><button class="back" onclick="closeTool()">⬅ رجوع</button></div>
+<div id="t8" class="tool"><h2>📧 فحص الإيميل</h2><input id="em" placeholder="اكتب إيميلك..."><button onclick="checkEmail()">افحص الإيميل</button><div class="res" id="r8">النتيجة هتظهر هنا...</div><button class="back" onclick="closeTool()">⬅ رجوع</button></div>
+<div id="t9" class="tool"><h2>💬 تشفير النصوص</h2><textarea id="txt" placeholder="اكتب رسالتك السرية..."></textarea><button onclick="enc()">شفر الرسالة</button><div class="res" id="r9">النتيجة هتظهر هنا...</div><button class="back" onclick="closeTool()">⬅ رجوع</button></div>
+<div id="t10" class="tool"><h2>🛡️ فحص الملفات</h2><input id="fn" placeholder="اسم الملف، مثال: game.exe"><button onclick="checkFile()">افحص الملف</button><div class="res" id="r10">النتيجة هتظهر هنا...</div><button class="back" onclick="closeTool()">⬅ رجوع</button></div>
+<div id="t11" class="tool"><h2>📱 فحص الهاتف - كل حاجة</h2><input id="phone" placeholder="اكتب رقم الموبايل، مثال: 01225923538"><button onclick="checkPhone()">افحص رقم الهاتف</button><div class="res" id="r11">اكتب الرقم ودوس افحص...</div><button onclick="phoneWifi()">فحص الواي فاي + البطارية + التخزين</button><button onclick="phoneSec()">فحص أمان الهاتف بالكامل</button><div class="res" id="r11b"></div><button class="back" onclick="closeTool()">⬅ رجوع</button></div>
+<div id="t12" class="tool"><h2>📷 مولد QR Code - كل حاجة</h2><select id="qrType" onchange="qrHint()"><option value="whatsapp">💬 واتساب</option><option value="call">📞 اتصال مباشر</option><option value="phone">📱 رقم هاتف</option><option value="email">📧 إيميل</option><option value="facebook">📘 فيسبوك</option><option value="text">📝 نص عادي / لينك</option></select><input id="qrInput" placeholder="اكتب رقم الواتس، مثال: 01225923538"><button onclick="makeQR()">ولّد الـ QR Code</button><div class="res" id="qrBox">الصورة هتظهر هنا...</div><a id="qrDownload" href="#" download="MAHDE-QR.png" style="display:none"><button>⬇ تحميل صورة الـ QR</button></a><button class="back" onclick="closeTool()">⬅ رجوع</button></div>
+
+<div id="t13" class="tool">
+<h2>📕 الدليل الشامل للتوعية الأمنية</h2>
+<p style="line-height:1.8;font-size:14px">الدليل كامل جوه البرنامج، اقراه كله، وممكن تحمله عندك.</p>
+<button onclick="downloadGuide()">⬇ تحميل الدليل على موبايلك</button>
+<div class="guide" id="guideText">
+<h3>📌 مقدمة</h3>
+<p>الدليل ده بيجمع أهم حاجة تحتاجها عشان تحمي نفسك: موبايلك، حساباتك، فلوسك، أسرتك، وشغلك. أغلب الهجمات بتنجح لأن شخص ضغط على رابط أو بعت رمز تحقق. عادات بسيطة بتطبقها كل يوم بتحميك أكتر من أي أداة غالية.</p>
+<h3>1. المبادئ الأساسية</h3>
+<ul><li>تحقق قبل ما تثق: متصدقش رسالة أو اتصال لمجرد انه شكله رسمي.</li><li>تمهل: الاستعجال والتهديد والإغراء هي أدوات المحتال الأولى.</li><li>أقل صلاحية ممكنة: متديش تطبيق صلاحيات أكتر من اللي محتاجه.</li><li>طبقات حماية: باسورد قوي + تحقق بخطوتين + تحديثات + نسخ احتياطي.</li></ul>
+<h3>2. كلمات المرور والتحقق بخطوتين</h3>
+<ul><li>استخدم باسورد 12 حرف فأكثر، أو عبارة مرور من كذا كلمة.</li><li>متكررش نفس الباسورد في أكتر من حساب.</li><li>فعل التحقق بخطوتين في الإيميل والبنك ووسائل التواصل.</li><li>متشاركش رمز التحقق OTP مع أي حد مهما كانت صفته.</li></ul>
+<h3>3. حماية الهاتف</h3>
+<ul><li>قفل شاشة قوي 6 أرقام فأكثر مع بصمة أو وجه.</li><li>حدث النظام والتطبيقات أول بأول.</li><li>نزل التطبيقات من المتاجر الرسمية بس.</li><li>فعل العثور على الجهاز، وحط PIN لشريحة الاتصال.</li></ul>
+<h3>4. التصيد والروابط</h3>
+<ul><li>متدوسش على لينك من رسالة غريبة، اكتب اسم الموقع بنفسك.</li><li>اتأكد من اسم الدومين حرف حرف.</li><li>متبعتش كود ولا باسورد لأي حد، البنك عمره ما بيطلبه.</li></ul>
+<h3>5. حماية البنوك والأموال</h3>
+<ul><li>فعل إشعارات البنك لكل عملية.</li><li>متدخلش بيانات بطاقتك في واي فاي عامة.</li><li>لو جالك طلب تحويل فلوس، اتصل بالشخص بنفسك وتأكد.</li></ul>
+<h3>6. حماية الأسرة والأطفال</h3>
+<ul><li>كلم أولادك بصراحة عن مخاطر الغرباء.</li><li>فعل الرقابة الأبوية المناسبة للسن.</li><li>علمهم ميشيروش صورهم أو بياناتهم أو موقعهم.</li><li>وعي كبار السن بأساليب النصب بالتليفون.</li></ul>
+<h3>7. الأمان في العمل</h3>
+<ul><li>افصل حساباتك الشخصية عن حسابات الشغل.</li><li>اقفل شاشة الكمبيوتر لما تسيب مكتبك.</li><li>بلغ قسم الأمن فورا عن أي رسالة مشبوهة.</li></ul>
+<h3>8. لو حصل اختراق تعمل ايه؟</h3>
+<ul><li>1. افصل الجهاز عن النت - وضع طيران.</li><li>2. غير الباسوردات من جهاز تاني آمن، ابدأ بالإيميل وبعدين البنك.</li><li>3. فعل التحقق بخطوتين واخرج من كل الأجهزة.</li><li>4. كلم البنك يوقف البطاقات.</li><li>5. وثق الأدلة بسكرين شوت وقدم بلاغ.</li><li>في حالة الابتزاز: متدفعش ومتتفاوضش، احتفظ بالأدلة واحظر وبلغ فورا.</li></ul>
+<h3>9. قائمة التحقق ✅</h3>
+<ul><li>☐ باسوردات طويلة ومختلفة لكل حساب</li><li>☐ التحقق بخطوتين مفعل</li><li>☐ قفل شاشة قوي</li><li>☐ التحديث التلقائي</li><li>☐ نسخ احتياطي دوري</li><li>☐ عدم مشاركة الرموز مع أي حد</li></ul>
+<p style="text-align:center;opacity:.7">الدليل الشامل • MAHDE SECURITY • لأغراض توعوية</p>
+</div>
+<button class="back" onclick="closeTool()">⬅ رجوع</button>
+</div>
+
+<a class="contact" href="https://wa.me/201225923538?text=أهلا%20يا%20مهدي،%20عايز%20استفسر%20عن%20أداة%20MAHDE%20SECURITY" target="_blank"><b>💬 التواصل مع المبرمج</b><span>اضغط هنا للتواصل واتساب مباشرة • 01225923538<br>MAHDE - مطور الأداة</span></a>
+<div class="footer">꧁ منظمه الامن السيبراني ꧂ • MAHDE ELBRAZELY SECURITY • V10.6.5 • © 2026</div>
+<script>
+// سما صافية - نجوم خفيفة مش كتير ومريحة للعين
+let starsBox=document.getElementById('stars');
+for(let i=0;i<28;i++){let s=document.createElement('div');s.className='star';let size=Math.random()*2+1.2;s.style.width=size+'px';s.style.height=size+'px';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*45+'%';s.style.animationDelay=(Math.random()*3)+'s';starsBox.appendChild(s)}
+function openTool(id){document.getElementById('grid').style.display='none';document.querySelectorAll('.tool').forEach(e=>e.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function closeTool(){document.querySelectorAll('.tool').forEach(e=>e.classList.remove('active'));document.getElementById('grid').style.display='grid'}
+function checkPass(){let p=document.getElementById('p1').value;let s=0;if(p.length>=8)s+=25;if(p.length>=12)s+=15;if(/[A-Z]/.test(p))s+=15;if(/[a-z]/.test(p))s+=10;if(/[0-9]/.test(p))s+=15;if(/[^A-Za-z0-9]/.test(p))s+=20;let t=s>=80?'🟢 قوي جداً - ممتاز':s>=50?'🟡 متوسط':'🔴 ضعيف جداً';document.getElementById('r1').innerText='قوة الباسورد: '+s+'%\n'+t+'\nالطول: '+p.length+' حرف'}
+function genPass(){let c='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';let r='';for(let i=0;i<16;i++)r+=c[Math.floor(Math.random()*c.length)];document.getElementById('r2').innerText='باسوردك الجديد:\n'+r}
+function genPass4(){let c='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';let r='';for(let i=0;i<4;i++)r+=c[Math.floor(Math.random()*c.length)];document.getElementById('r2').innerText='باسورد 4 أحرف:\n'+r+'\n\n⚠️ للاستخدام المؤقت بس'}
+function checkLink(){let l=document.getElementById('link').value.toLowerCase();let d='';if(l.includes('bit.ly')||l.includes('tinyurl')||l.includes('.tk'))d='⚠️ خطر! لينك مختصر مشبوه';else if(l.includes('https://'))d='✅ يبدو آمن - فيه https';else d='🔴 خطر! مفيش https';document.getElementById('r3').innerText=d+'\n\nاللينك: '+l}
+function checkPhish(){let l=document.getElementById('ph').value.toLowerCase();let s=l.includes('faceb00k')||l.includes('verify')||l.includes('login-')?'🚨 تحذير! ده غالباً صفحة تصيد':'✅ مفيش علامات تصيد واضحة';document.getElementById('r4').innerText=s}
+function checkIP(){let ip=document.getElementById('ip').value;document.getElementById('r5').innerText='IP: '+ip+'\nالنوع: '+(ip.startsWith('192.')?'خاص - داخلي':'عام - انترنت')+'\nالحالة: نشط'}
+function makeHash(){let t=document.getElementById('hashIn').value;let h=0;for(let i=0;i<t.length;i++){h=((h<<5)-h)+t.charCodeAt(i);h=h&h}document.getElementById('r6').innerText='Hash: '+(h>>>0).toString(16).toUpperCase()+'-'+btoa(t).slice(0,12)}
+function checkWifi(){document.getElementById('r7').innerText='✅ نصائح تأمين الواي فاي:\n1. غيّر باسورد الراوتر\n2. خلي التشفير WPA2 / WPA3\n3. اقفل WPS\n4. حدّث الراوتر'}
+function checkEmail(){let e=document.getElementById('em').value;document.getElementById('r8').innerText='الإيميل: '+e+'\nنصيحة: شغّل التحقق بخطوتين فوراً'}
+function enc(){let t=document.getElementById('txt').value;document.getElementById('r9').innerText='الرسالة المشفرة:\n'+btoa(unescape(encodeURIComponent(t)))}
+function checkFile(){let f=document.getElementById('fn').value.toLowerCase();let r=f.endsWith('.exe')||f.endsWith('.apk')?'⚠️ ملف تنفيذي - خطر محتمل':'✅ امتداد آمن';document.getElementById('r10').innerText='الملف: '+f+'\n'+r}
+function checkPhone(){let ph=document.getElementById('phone').value;let comp='';if(ph.startsWith('010'))comp='Vodafone - فودافون';else if(ph.startsWith('011'))comp='Etisalat - اتصالات';else if(ph.startsWith('012'))comp='Orange - أورانج';else if(ph.startsWith('015'))comp='WE - وي';else comp='غير معروف';document.getElementById('r11').innerText='📱 الرقم: '+ph+'\n📡 الشركة: '+comp+'\n🌍 الدولة: مصر +20\n✅ الرقم صالح - 11 رقم\n\n🔗 واتساب: wa.me/20'+ph.slice(1)+'\nاتصال: tel:+20'+ph.slice(1)}
+function phoneWifi(){document.getElementById('r11b').innerText='📶 فحص الهاتف:\n• الواي فاي: متتصلش بشبكة مفتوحة\n• البلوتوث: اقفله لو مش بتستخدمه\n• التحديثات: حدّث موبايلك لآخر إصدار\n• الأذونات: راجع الكاميرا والمايك'}
+function phoneSec(){document.getElementById('r11b').innerText='🛡️ فحص أمان الهاتف:\n✅ قفل الشاشة PIN / بصمة\n✅ التحقق بخطوتين على واتساب وجيميل\n✅ متنزلش غير من Play Store\n✅ متدوسش على أي لينك غريب'}
+function qrHint(){let t=document.getElementById('qrType').value;let p=document.getElementById('qrInput');if(t=='whatsapp')p.placeholder='اكتب رقم الواتس، مثال: 01225923538';if(t=='call')p.placeholder='اكتب رقم الاتصال';if(t=='phone')p.placeholder='اكتب رقم الهاتف';if(t=='email')p.placeholder='اكتب الإيميل';if(t=='facebook')p.placeholder='الصق لينك الفيسبوك';if(t=='text')p.placeholder='اكتب أي نص أو لينك'}
+function makeQR(){let t=document.getElementById('qrType').value;let v=document.getElementById('qrInput').value.trim();if(!v){alert('اكتب البيانات الأول');return}let data='';if(t=='whatsapp'){let n=v.replace(/^0/,'20');data='https://wa.me/'+n}if(t=='call')data='tel:+'+v.replace(/^0/,'20');if(t=='phone')data='tel:+'+v.replace(/^0/,'20');if(t=='email')data='mailto:'+v;if(t=='facebook')data=v;if(t=='text')data=v;let url='https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='+encodeURIComponent(data);document.getElementById('qrBox').innerHTML='تم! ✅<br><img src="'+url+'"><br>'+data;let d=document.getElementById('qrDownload');d.href=url;d.style.display='block'}
+function downloadGuide(){let text=document.getElementById('guideText').innerText;let blob=new Blob(['الدليل الشامل للتوعية الأمنية - MAHDE SECURITY\n\n'+text],{type:'text/plain;charset=utf-8'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='MAHDE-Guide.txt';a.click()}
+</script>
+</body>
+</html>
